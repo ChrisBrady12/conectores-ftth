@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nueva página</title>
+<link rel="stylesheet" href="style.css">
+<script>
+document.addEventListener("contextmenu", function(e){
+e.preventDefault();
+}, false);
+</script>
+</head>
+<body>
+<div class="container">
+<center><img id="img1" src="izzi.png" alt="logo izzi"></center><br>
+<center><h1>CONECTORES</h1></center>
+<center><h2>FTTH</h2></center>
+<br><br>
+<!-- VIDEO 1 -->
+<div class="video-preview">
+<img src="1.png" alt="Vista previa del video" id="previewImg1">
+<center><button class="play-button" onclick="reproducirVideo(1)">
+<svg viewBox="0 0 24 24">
+<path d="M8 5v14l11-7z"/>
+</svg>    
+</button></center>
+<video
+id="video1"
+src="1.mp4"
+controls
+controlsList="nodownload noplaybackrate nomute"
+disablePictureInPicture>
+</video>
+</div>
+
+<br><br><br>
+
+<!-- VIDEO 2 -->
+<div class="video-preview">
+<img src="2.png" alt="Vista previa del video" id="previewImg2">
+<center><button class="play-button" onclick="reproducirVideo(2)">
+<svg viewBox="0 0 24 24">
+<path d="M8 5v14l11-7z"/>
+</svg>    
+</button></center>
+<video
+id="video2"
+src="2.mp4"
+controls
+controlsList="nodownload noplaybackrate nomute"
+disablePictureInPicture>
+</video>
+</div>
+
+<br><br><br>
+
+<!-- VIDEO 3 -->
+<div class="video-preview">
+<img src="3.png" alt="Vista previa del video" id="previewImg3">
+<center><button class="play-button" onclick="reproducirVideo(3)">
+<svg viewBox="0 0 24 24">
+<path d="M8 5v14l11-7z"/>
+</svg>    
+</button></center>
+<video
+id="video3"
+src="3.mp4"
+controls
+controlsList="nodownload noplaybackrate nomute"
+disablePictureInPicture>
+</video>
+</div>
+
+<br><br><br>
+
+</div>
+
+<script>
+function reproducirVideo(num) {
+const video = document.getElementById('video' + num);
+const previewImg = document.getElementById('previewImg' + num);
+const playBtn = previewImg.parentElement.querySelector('.play-button');
+
+previewImg.style.display = 'none';
+playBtn.style.display = 'none';
+video.style.display = 'block';
+video.play();
+}
+
+document.querySelectorAll('video').forEach(function(video){
+video.addEventListener('contextmenu', function(e) {
+e.preventDefault();
+});
+});
+</script>
+
+</body>
+</html>
